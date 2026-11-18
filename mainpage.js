@@ -16,7 +16,7 @@ const products = [
                     {name: "Multi Colour Loupy Cardigan", href: "loupycardigan.html"}
                 ]
 
-const searchBar = document.querySelector(".search-bar")
+const searchBar = document.querySelector(".search-input")
 const searchSection = document.querySelector(".searchbar")
 const panel = document.querySelector(".panel")
 
@@ -40,7 +40,7 @@ const panel = document.querySelector(".panel")
 
   searchBar?.addEventListener('input', (Event) => {
     let searchTerm = Event.target.value.toLowerCase(); 
-    // Filter the array based on multiple fields (name OR role)
+    // Filter the array based on multiple fields (name OR href)
     if(searchTerm){
       panel.classList.remove("hidden")
     let filteredResults = products.filter(product => {
@@ -49,7 +49,7 @@ const panel = document.querySelector(".panel")
     });
 
     // Redraw the list with only the matching items
-      if (filteredResults.length > 0){
+      if (filteredResults.length){
       showSuggestions(filteredResults)}
       else{
         panel.innerHTML= `
