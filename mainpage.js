@@ -64,4 +64,13 @@ const panel = document.querySelector(".panel")
     }
   });
 
+  document.addEventListener('click', (event) => {
+  const clickedInsideSearchBar = searchBar?.contains(event.target);
+  const clickedInsidePanel = panel?.contains(event.target);
+
+  if (!clickedInsideSearchBar && !clickedInsidePanel) {
+    panel.classList.add('hidden');
+  }
+});
+
 // The code above defines the searchbar and its functions
