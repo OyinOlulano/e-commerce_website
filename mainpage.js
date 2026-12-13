@@ -64,9 +64,9 @@ const panel = document.querySelector(".panel")
     }
   });
 
-  document.addEventListener('click', (event) => {
-  const clickedInsideSearchBar = searchBar?.contains(event.target);
-  const clickedInsidePanel = panel?.contains(event.target);
+  document.addEventListener('click', (Event) => {
+  const clickedInsideSearchBar = searchBar?.contains(Event.target);
+  const clickedInsidePanel = panel?.contains(Event.target);
 
   if (!clickedInsideSearchBar && !clickedInsidePanel) {
     panel.classList.add('hidden');
